@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -170,8 +169,8 @@ export default function App() {
   };
 
   const handlePurchaseCredits = async (credits: number, price: number) => {
-    // Simulate USDC payment processing
-    await new Promise(resolve => setTimeout(resolve, 2000));
+    // The actual payment processing is now handled in the PaymentDialog component
+    // This function is called after successful payment confirmation
     setUser(prev => ({ ...prev, deploymentCredits: prev.deploymentCredits + credits }));
   };
 
