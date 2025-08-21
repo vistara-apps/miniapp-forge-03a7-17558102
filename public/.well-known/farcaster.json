@@ -10,14 +10,14 @@
     "subtitle": "Built with Zara",
     "description": "MiniApp Forge is a Base Mini App built with Zara.",
     "iconUrl": "https://0co.to/images/zara-2.png",
-    "homeUrl": "https://03a7ad0d-58e4-471b-adaa-66a38333c366.vistara.dev",
-    "splashImageUrl": "https://dummyimage.com/200x200/0a0b0d/ffffff.png&text=Splash",
+    "homeUrl": "https://03a7ad0d58e4471badaa66a38333c366-3rqj-a40cbrb3j-vistara.vercel.app",
+    "splashImageUrl": "https://03a7ad0d58e4471badaa66a38333c366-3rqj-a40cbrb3j-vistara.vercel.app/splash.png",
     "splashBackgroundColor": "#000000",
-    "heroImageUrl": "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=Hero",
+    "heroImageUrl": "https://03a7ad0d58e4471badaa66a38333c366-3rqj-a40cbrb3j-vistara.vercel.app/image.png",
     "tagline": "MiniApp Forge",
     "screenshotUrls": [
-      "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=Shot1",
-      "https://dummyimage.com/1200x628/0a0b0d/ffffff.png&text=Shot2"
+      "https://03a7ad0d58e4471badaa66a38333c366-3rqj-a40cbrb3j-vistara.vercel.app/screenshot.png",
+      "https://03a7ad0d58e4471badaa66a38333c366-3rqj-a40cbrb3j-vistara.vercel.app/screenshot.png"
     ],
     "primaryCategory": "social",
     "tags": [
@@ -25,6 +25,6 @@
       "miniapp",
       "onchainkit"
     ],
-    "webhookUrl": "https://03a7ad0d-58e4-471b-adaa-66a38333c366.vistara.dev/api/webhook"
+    "webhookUrl": "https://03a7ad0d58e4471badaa66a38333c366-3rqj-a40cbrb3j-vistara.vercel.app/api/webhook"
   }
 }
