@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -26,6 +25,7 @@ import { WizardForm } from "./components/WizardForm";
 import { TemplateGrid } from "./components/TemplateGrid";
 import { Dashboard } from "./components/Dashboard";
 import { PaymentDialog } from "./components/PaymentDialog";
+import { DragDropBuilder } from "./components/DragDropBuilder";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
 import { Wand2, Rocket, Plus, Star } from "lucide-react";
 import type { Template, Project, User, DeploymentConfig } from "./lib/types";
@@ -110,7 +110,7 @@ const mockProjects: Project[] = [
 export default function App() {
   const { setFrameReady, isFrameReady, context } = useMiniKit();
   const [frameAdded, setFrameAdded] = useState(false);
-  const [currentView, setCurrentView] = useState<"home" | "templates" | "wizard" | "dashboard">("home");
+  const [currentView, setCurrentView] = useState<"home" | "templates" | "wizard" | "dashboard" | "builder">("home");
   const [selectedTemplate, setSelectedTemplate] = useState<Template | null>(null);
   const [showPaymentDialog, setShowPaymentDialog] = useState(false);
   const [user, setUser] = useState<User>(mockUser);
@@ -248,6 +248,16 @@ export default function App() {
           />
         );
 
+      case "builder":
+        return (
+          <DragDropBuilder
+            onItemsChange={(items) => {
+              // Handle items change if needed
+              console.log('Builder items changed:', items);
+            }}
+          />
+        );
+
       default:
         return (
           <div className="space-y-12">
@@ -263,16 +273,24 @@ export default function App() {
               </div>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button 
-                  size="lg" 
-                  onClick={() => setCurrentView("templates")}
+                <Button
+                  size="lg"
+                  onClick={() => setCurrentView("builder")}
                   className="bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90"
                 >
                   <Wand2 className="w-5 h-5 mr-2" />
-                  Start Building
+                  Open Builder
                 </Button>
-                <Button 
-                  variant="outline" 
+                <Button
+                  size="lg"
+                  onClick={() => setCurrentView("templates")}
+                  variant="outline"
+                >
+                  <Plus className="w-5 h-5 mr-2" />
+                  Use Templates
+                </Button>
+                <Button
+                  variant="outline"
                   size="lg"
                   onClick={() => setCurrentView("dashboard")}
                 >
@@ -367,6 +385,11 @@ export default function App() {
             {currentView !== "home" && (
               <Button variant="ghost" onClick={() => setCurrentView("home")}>
                 Home
+              </Button>
+            )}
+            {currentView !== "builder" && currentView !== "home" && (
+              <Button variant="ghost" onClick={() => setCurrentView("builder")}>
+                Builder
               </Button>
             )}
             {saveFrameButton()}
